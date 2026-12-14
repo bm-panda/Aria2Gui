@@ -2,10 +2,10 @@
 
 [bmscriptsbox.info]
 id = "b2bb2c56-1419-449c-b847-d3238a6fd988"
-name = "Aria2 下载"
-desc = "Aria2 GUI 脚本，内置可视化窗口，粘贴链接即可一键下载。支持多行批量任务，HTTP/HTTPS/FTP 直链、磁力链，命令行实时展示下载速度，底层由 aria2 驱动"
+name = "高速下载器"
+desc = "一个高速下载工具，带图形界面，粘贴链接就能一键下载，支持普通链接和磁力链，可以批量下载和定时下载、速度实时显示，底层由 aria2 驱动。"
 icon = "./imgs/rocket.ico"
-version = "1.1.0"
+version = "1.4.0"
 
 [bmscriptsbox.runtime]
 language = "powershell"
@@ -23,6 +23,82 @@ binaries = [{name = "aria2"}]
   [bmscriptsbox.triggers.shortcut]
   enabled = true
   input_type = ""
+
+  # 搜索触发：搜索框里粘贴链接 / 磁力链 / 种子路径时推荐本脚本
+  [bmscriptsbox.triggers.search]
+  enabled = true
+
+    # 磁力链 magnet:?xt=...
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "magnet"
+    weight = 30
+
+    # 本地种子文件（aria2 可直接吃 .torrent）
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "path"
+    ext = ".torrent"
+    weight = 20
+
+    # 常见可下载文件直链，按需增删；ext 必须带点，大小写不敏感
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".zip"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".7z"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".rar"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".iso"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".exe"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".msi"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".apk"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".mp4"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".mkv"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".mp3"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".flac"
+    weight = 10
+
+    [[bmscriptsbox.triggers.search.match]]
+    kind = "url"
+    ext = ".pdf"
+    weight = 10
 
 [[bmscriptsbox.inputs]]
 name = "download_link"

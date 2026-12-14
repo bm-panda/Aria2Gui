@@ -103,4 +103,17 @@ if ($code -ne 0) {
   if ($interactive) { Pause-Message "$msg Press any key to close." } else { Write-Host $msg }
   exit $code
 }
+
+Write-Host ''
+Write-Host "OK: $($links.Count) link(s) downloaded to $dir"
+
+# 下载完成后自动打开下载目录（仅手动触发；定时任务与脚本联动不弹窗）
+if ($interactive) {
+  try {
+    Start-Process -FilePath $dir
+  } catch {
+    Write-Host "Warning: failed to open download folder: $($_.Exception.Message)"
+  }
+}
+
 exit 0
